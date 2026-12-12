@@ -164,12 +164,8 @@ private fun Content(ui: HomeUiState, conn: ConnectionState, actions: HomeActions
         if (account != null) IdCard(account.userCode, actions)
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (account?.isVip != true) {
-                GlassButton(stringResource(R.string.buy_vip), actions.onBuyVip, Modifier.weight(1f))
-            } else {
-                // A VIP has nothing to buy: the slot becomes "share".
-                GlassButton(stringResource(R.string.share_short), actions.onShare, Modifier.weight(1f))
-            }
+            // Always offered, so a VIP can renew before the current subscription ends. Sharing lives in the menu.
+            GlassButton(stringResource(R.string.buy_vip), actions.onBuyVip, Modifier.weight(1f))
             // Support only while the app is up to date; otherwise the same slot offers the update.
             val outdated = ui.config?.let { it.latestVersionCode > com.fastgame.vpn.BuildConfig.APP_VERSION_CODE && it.updateUrl.isNotBlank() } == true
             if (outdated) {
